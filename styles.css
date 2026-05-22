@@ -1,0 +1,878 @@
+/* ==========================================
+   VARIABLES Y RESETEO BÁSICO (ROMANTIC BOHO THEME)
+   ========================================== */
+:root {
+    --color-fondo: #ffffff;
+    --color-superficie: #faf9f6;
+    --color-texto: #2c2c2c;
+    --color-mate-fondo: #9a8c7b; /* El tono arena/taupe de tu referencia */
+    --color-acento: #C1A673; 
+    --color-acento-hover: #a88d5a;
+    --color-gris-suave: #e0e0e0;
+    --color-gris-oscuro: #666666;
+    --color-blanco: #ffffff;
+    
+    --fuente-titulos: 'Cormorant Garamond', serif;
+    --fuente-textos: 'Montserrat', sans-serif;
+    --fuente-nombres: 'Great Vibes', cursive;
+    --transition-cinematica: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+
+    --esquina-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath d='M0 0 v15 c10 0 15 5 15 15 h15 c0-15-10-30-30-30 z' fill='%23C1A673' opacity='0.7'/%3E%3C/svg%3E");
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* CONFIGURACIÓN DEL FONDO EXTERIOR PARA PC */
+body { 
+    font-family: var(--fuente-textos); 
+    background-color: #2a2a2a; 
+    color: var(--color-texto); 
+    line-height: 1.8; 
+    overflow-x: hidden; 
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+}
+
+/* ==========================================
+   CONTENEDOR MÓVIL PRINCIPAL
+   ========================================== */
+.mobile-wrapper {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background-color: var(--color-fondo);
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    transform: translate(0, 0); 
+}
+
+.reveal { opacity: 0; transform: translateY(40px); transition: var(--transition-cinematica); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ==========================================
+   FASE 1: PANTALLA DE INTRODUCCIÓN (EL SOBRE)
+   ========================================== */
+.intro-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #f5f0e8;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.envelope-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.96;
+    z-index: 1;
+}
+
+/* Contenido encima de la imagen */
+.intro-content-overlay {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #2c2c2c;
+    padding: 20px;
+    max-width: 380px;
+}
+
+.intro-text-container {
+    margin-top: 8%;           /* ← Reducido para bajar el texto */
+}
+
+/* Textos superiores */
+.intro-pre-title {
+    font-family: var(--fuente-titulos);
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 8px;
+    opacity: 0.95;
+}
+
+.intro-monogram {
+    font-family: var(--fuente-titulos);
+    font-size: 72px;          /* ← Reducido un poco */
+    line-height: 1;
+    margin: 8px 0 8px;
+    color: #2c2c2c;
+}
+
+.intro-names {
+    font-family: var(--fuente-textos);
+    font-size: 16px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    margin-bottom: 35px;
+}
+
+/* SELLO */
+.seal-container {
+    margin: 25px auto 25px;   /* ← Ajustado */
+    width: 165px;
+    height: 165px;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    z-index: 3;
+    position: relative;
+}
+
+.seal-container:hover {
+    transform: scale(1.10) rotate(8deg);
+}
+
+.wax-seal {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.45));
+    transition: all 0.3s ease;
+}
+
+.wax-seal:active {
+    transform: scale(0.88);
+}
+
+/* Texto inferior */
+.intro-music-text {
+    font-size: 13px;
+    margin-top: 15px;
+    opacity: 0.8;
+    font-style: italic;
+}
+
+/* Animación al abrir */
+.intro-screen.oculto {
+    animation: fadeOutEnvelope 1.3s forwards;
+}
+
+@keyframes fadeOutEnvelope {
+    to {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+}
+/* ==========================================
+   FASE 2: PORTADA ESTILO DIVIDIDA (REFERENCIA)
+   ========================================== */
+/* ==========================================
+   HERO EDITORIAL PREMIUM (ESTILO DARK)
+========================================== */
+
+.hero-editorial {
+    width: 100%;
+    background: #000000; /* Fondo base negro */
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 75vh; /* Aumentamos un poquito la altura para más impacto */
+    overflow: hidden;
+}
+
+/* DEGRADADO OSCURO INFERIOR: Crea la base oscura para que el texto blanco brille */
+.hero-image-wrapper::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 55%; /* Solo cubre la mitad de abajo hacia arriba */
+    background: linear-gradient(
+        to bottom, 
+        rgba(0,0,0,0) 0%, 
+        rgba(0,0,0,0.4) 40%, 
+        rgba(0,0,0,0.85) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+/* Capa oscura general muy sutil para dar look "moody" a toda la foto */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.15);
+    z-index: 1;
+}
+
+/* TEXTOS SOBRE LA FOTO */
+.hero-text-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    padding-bottom: 25px; /* Espacio exacto para no rozar el corte */
+    color: #ffffff; /* BLANCO PURO */
+}
+
+/* NOS CASAMOS */
+.hero-top-text {
+    font-family: var(--fuente-textos);
+    font-size: 11px;
+    letter-spacing: 12px; /* Tracking más abierto = más lujo */
+    font-weight: 300;
+    margin-bottom: 15px;
+    opacity: 0.95;
+}
+
+/* NOMBRES */
+.hero-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+    color: #ffffff;
+    /* Sombra oscura sutil para despegar las letras de la foto */
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6); 
+}
+
+/* Styling for the new connecting Ampersand (&) */
+.y-cursiva {
+    /* Usamos una variante más elegante y legible */
+    font-family: 'Pinyon Script', cursive; 
+    font-size: 55px; /* Aumentamos el tamaño para que sea prominente pero balanceado */
+    color: #ffffff; /* Blanco puro */
+    margin: 0 10px; /* Espacio perfecto a los lados */
+    opacity: 0.8; /* Suave para que no compita con los nombres */
+    position: relative;
+    top: -2px; /* Un pequeño ajuste vertical para centrarlo visualmente */
+}
+/* FECHA */
+.hero-date {
+    font-family: var(--fuente-textos);
+    font-size: 11px;
+    letter-spacing: 8px;
+    font-weight: 300;
+    margin-bottom: 0px;
+    margin-top: 15px;
+    opacity: 0.95;
+}
+
+/* DESLIZA */
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--fuente-textos);
+    font-size: 10px;
+    letter-spacing: 5px;
+    opacity: 0.7;
+    margin-top: 15px;
+}
+
+/* BLOQUE INFERIOR NEGRO: EL "CORTE DIOR" */
+.hero-bottom-block {
+    background: #000000; /* Negro absoluto */
+    padding: 80px 30px 70px;
+    text-align: center;
+}
+
+.hero-bottom-block p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px; /* Más refinado */
+    line-height: 1.8;
+    font-weight: 300;
+    font-style: italic;
+    max-width: 320px;
+    margin: 0 auto 35px;
+    color: #ffffff;
+    opacity: 0.9;
+}
+
+.heart-icon {
+    font-size: 18px; /* Corazón minimalista */
+    color: #ffffff;
+    opacity: 0.7;
+}
+
+/* Ajustes para celulares */
+@media (max-width: 480px) {
+    .hero-image-wrapper { height: 75vh; }
+    .hero-names { font-size: 52px; }
+    .y-cursiva { font-size: 38px; }
+    .hero-text-overlay { padding-bottom: 30px; } 
+    .hero-bottom-block p { font-size: 21px; }
+}
+/* ==========================================
+   ESTILOS GENERALES DE SECCIONES
+   ========================================== */
+.bg-blanco { background-color: var(--color-fondo); }
+.bg-crema { background-color: var(--color-superficie); }
+.section { padding: 70px 20px; }
+.container { max-width: 100%; margin: 0 auto; }
+.max-width-800 { max-width: 100%; margin: 0 auto; }
+.text-center { text-align: center; }
+.mt-20 { margin-top: 20px; }
+.mt-40 { margin-top: 40px; }
+.mt-60 { margin-top: 60px; }
+.mb-40 { margin-bottom: 40px; }
+
+.section-title { font-family: var(--fuente-titulos); font-size: 34px; margin-bottom: 20px; color: var(--color-texto); font-weight: 400; }
+
+/* ==========================================
+   SECCIÓN INFO PRINCIPAL Y CONTADOR
+   ========================================== */
+.subtitle { 
+    font-size: 11px; 
+    letter-spacing: 4px; 
+    text-transform: uppercase; 
+    color: #666666; 
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+.divider-dark { 
+    width: 40px; 
+    height: 1px; 
+    background-color: #cccccc; 
+    margin: 15px auto 40px auto; 
+}
+
+.grid-2-cols, .grid-3-cols { display: flex; flex-direction: column; gap: 30px; }
+
+/* Padres */
+.parents-section { gap: 35px; }
+
+.parents-block h3 { 
+    font-family: var(--fuente-textos);
+    font-size: 9px; 
+    font-weight: 500; 
+    text-transform: uppercase; 
+    color: #888888; 
+    margin-bottom: 8px; 
+    letter-spacing: 3px; 
+}
+
+.parents-block p { 
+    font-family: var(--fuente-titulos); 
+    font-size: 24px; 
+    color: #2c2c2c; 
+    font-weight: 400;
+}
+
+/* Contadores Minimalistas */
+.countdown-container { 
+    display: flex; 
+    justify-content: center; 
+    gap: 12px; 
+    flex-wrap: wrap; 
+}
+
+.time-box { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    background: #ffffff; 
+    border: 1px solid #e5e5e5; 
+    border-radius: 6px; 
+    width: 75px; 
+    height: 80px;
+    box-shadow: none; 
+}
+
+.time-box span { 
+    font-size: 30px; 
+    font-family: var(--fuente-titulos); 
+    color: #2c2c2c; 
+    line-height: 1; 
+    font-weight: 400;
+}
+
+.time-box small { 
+    font-family: var(--fuente-textos);
+    font-size: 9px; 
+    text-transform: uppercase; 
+    letter-spacing: 2px; 
+    color: #888888; 
+    margin-top: 8px; 
+    font-weight: 500; 
+}
+
+/* ==========================================
+   TARJETAS Y EXTRAS
+   ========================================== */
+.card-ornamentada { 
+    position: relative; padding: 40px 20px; background-color: var(--color-fondo); 
+    border: 1px solid var(--color-gris-suave); box-shadow: 0 10px 40px rgba(0,0,0,0.03); 
+}
+.esquina-s { position: absolute; width: 40px; height: 40px; background-image: var(--esquina-svg); background-size: contain; background-repeat: no-repeat; opacity: 0.5; }
+.esquina-s.tl { top: 10px; left: 10px; }
+.esquina-s.tr { top: 10px; right: 10px; transform: scaleX(-1); }
+.esquina-s.bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+.esquina-s.br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+
+.card-ornamentada h3 { font-family: var(--fuente-titulos); font-size: 30px; color: var(--color-texto); font-weight: 400; margin-bottom: 15px;}
+.icon-placeholder { color: var(--color-mate-fondo); margin-bottom: 20px; display: flex; justify-content: center; }
+.text-destacado { color: var(--color-mate-fondo); font-size: 18px !important; font-weight: 600 !important; font-family: var(--fuente-textos); font-style: normal; }
+.small-text { font-size: 14px; color: var(--color-gris-oscuro); margin-bottom: 15px;}
+
+/* Tarjetas Limpias */
+.card-limpia { 
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start; 
+    padding: 40px 25px; background-color: var(--color-fondo); border: 1px solid rgba(154, 140, 123, 0.2); 
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02); border-radius: 8px;
+}
+.card-limpia h3 { font-family: var(--fuente-titulos); font-size: 26px; color: var(--color-texto); margin-bottom: 15px;}
+.strong-text { font-weight: 600; font-size: 13px; color: var(--color-mate-fondo); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;}
+
+/* Carrusel de Fotos */
+.carousel-container {
+    position: relative; width: 100%; overflow: hidden;
+    border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+.carousel-track { display: flex; transition: transform 0.5s ease-in-out; }
+.carousel-slide { min-width: 100%; height: 350px; object-fit: cover; }
+.carousel-btn {
+    position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255, 255, 255, 0.8);
+    border: none; font-size: 20px; color: var(--color-mate-fondo); width: 40px; height: 40px; border-radius: 50%;
+    cursor: pointer; transition: 0.3s; z-index: 10; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+.carousel-btn:hover { background: #ffffff; color: var(--color-mate-fondo); }
+.carousel-btn.prev { left: 15px; }
+.carousel-btn.next { right: 15px; }
+
+/* Botones */
+.btn-solid, .btn-outline { display: inline-block; padding: 15px 35px; text-decoration: none; font-weight: 600; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; transition: all 0.3s ease; cursor: pointer; border: none; font-family: var(--fuente-textos); }
+.btn-solid { background-color: var(--color-mate-fondo); color: var(--color-blanco); border-radius: 4px; }
+.btn-solid:hover { background-color: #837566; transform: translateY(-2px); box-shadow: 0 10px 20px rgba(154, 140, 123, 0.2); }
+.btn-outline { border: 1px solid var(--color-mate-fondo); color: var(--color-mate-fondo); background: transparent; border-radius: 4px; }
+.btn-outline:hover { background: var(--color-mate-fondo); color: var(--color-blanco); }
+.btn-whatsapp { width: 100%; max-width: 350px; background-color: #25D366; color: white; display: flex; align-items: center; justify-content: center; margin: 0 auto; border-radius: 50px;}
+.btn-whatsapp:hover { background-color: #1ebe57; box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);}
+
+/* Footer */
+.footer { padding: 50px 20px; background: var(--color-fondo); border-top: 1px solid var(--color-gris-suave); color: var(--color-gris-oscuro); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.footer-monogram { font-family: var(--fuente-titulos); font-size: 36px; color: var(--color-mate-fondo); margin-bottom: 15px; font-weight: 300;}
+
+/* Botón Música Flotante (Ajustado) */
+.music-btn {
+    position: fixed; bottom: 20px; right: 20px; width: 45px; height: 45px; border-radius: 50%;
+    background-color: var(--color-mate-fondo); border: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15); color: var(--color-blanco); cursor: pointer; z-index: 9998;
+    display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;
+}
+.music-btn:hover { transform: scale(1.05); }
+.music-icon.hidden { display: none; }
+.music-btn.playing { animation: floatMusic 3s infinite ease-in-out; }
+
+/* ====================== ANIMACIONES DEL SELLO ====================== */
+.seal-button {
+    margin: 30px auto 20px;
+    width: 165px;
+    height: 165px;
+    cursor: pointer;
+    z-index: 3;
+    transition: all 0.4s ease;
+    animation: floatSeal 3s ease-in-out infinite;
+}
+
+.seal-button:hover {
+    transform: scale(1.15) rotate(12deg);
+    animation: floatSeal 2s ease-in-out infinite; 
+}
+
+.seal-button:active {
+    transform: scale(0.85) rotate(0deg);
+    animation: none;
+}
+/* ==========================================
+   SECCIÓN EVENTO ESTILO EDITORIAL
+========================================== */
+
+.evento-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+}
+
+.evento-card {
+    background: #f7f7f3;
+    border: 1px solid rgba(193, 166, 115, 0.35);
+    overflow: hidden;
+    padding: 0;
+}
+
+.evento-img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.evento-content {
+    padding: 45px 30px 50px;
+    text-align: center;
+}
+
+.evento-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: #2c2c2c;
+    margin-bottom: 18px;
+}
+
+.evento-lugar {
+    font-family: var(--fuente-titulos);
+    font-size: 24px;
+    color: #2c2c2c;
+    line-height: 1.4;
+    margin-bottom: 20px;
+}
+
+.evento-hora {
+    font-family: var(--fuente-textos);
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: var(--color-mate-fondo);
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.evento-direccion {
+    font-family: var(--fuente-textos);
+    font-size: 15px;
+    color: #555555;
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.evento-btn {
+    display: inline-block;
+    padding: 14px 34px;
+    background: #000000;
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 1px solid #a8a653;
+}
+
+.evento-btn:hover {
+    background: transparent;
+    color: #181818;
+}
+
+.logo-placeholder {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+.evento-logo {
+    width: 125px;
+    height: 125px;
+    object-fit: contain;
+    opacity: 0.8;
+}
+
+.icon-placeholder {
+    color: var(--color-mate-fondo);
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* MOBILE FINO */
+@media (max-width: 480px) {
+
+    .evento-img {
+        height: 260px;
+    }
+
+    .evento-content {
+        padding: 38px 22px 42px;
+    }
+
+    .evento-content h3 {
+        font-size: 28px;
+    }
+
+    .evento-lugar {
+        font-size: 22px;
+    }
+
+    .evento-direccion {
+        font-size: 14px;
+    }
+}
+.evento-fase {
+    margin-bottom: 35px;
+}
+
+.evento-divider {
+    width: 70px;
+    height: 1px;
+    background: rgba(193, 166, 115, 0.45);
+    margin: 10px auto 35px;
+}
+/* ==========================================
+   DETALLES PREMIUM EDITORIAL
+========================================== */
+
+.detalles-premium {
+    background: #f8f7f5;
+    position: relative;
+}
+
+.premium-card {
+    background: #ffffff;
+    border: 1px solid rgba(154, 140, 123, 0.15);
+    border-radius: 18px;
+    padding: 55px 28px;
+    transition: all 0.35s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+}
+
+.premium-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.06);
+}
+
+.icon-premium {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.icon-premium img {
+    width: 145px;
+    object-fit: contain;
+    opacity: 0.96;
+}
+
+.premium-icon-svg {
+    color: #a99886;
+    margin-bottom: 28px;
+}
+
+.premium-card h3 {
+    font-family: var(--fuente-titulos);
+    font-size: 30px;
+    color: #2c2c2c;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.premium-card .strong-text {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #a99886;
+    margin-bottom: 18px;
+    font-weight: 600;
+}
+
+.premium-card .small-text {
+    font-size: 16px;
+    line-height: 2;
+    color: #666666;
+    max-width: 280px;
+    margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+
+    .premium-card {
+        padding: 50px 24px;
+        border-radius: 16px;
+    }
+
+    .premium-card h3 {
+        font-size: 27px;
+    }
+
+    .premium-card .small-text {
+        font-size: 15px;
+        line-height: 1.9;
+    }
+
+    .icon-premium img {
+        width: 130px;
+    }
+}
+/* ==========================================
+   GALERÍA PREMIUM EDITORIAL
+========================================== */
+
+.galeria-premium {
+    background: #f8f7f4;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.galeria-subtitle {
+    font-family: var(--fuente-textos);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #b09d86;
+    margin-bottom: 18px;
+}
+
+.galeria-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 58px;
+    font-weight: 300;
+    line-height: 1.05;
+    color: #2c2c2c;
+    margin-bottom: 18px;
+}
+
+.galeria-description {
+    font-family: var(--fuente-textos);
+    font-size: 18px;
+    color: #666666;
+    line-height: 1.9;
+    max-width: 320px;
+    margin: 0 auto 55px;
+}
+
+/* CARRUSEL */
+.premium-carousel {
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    box-shadow:
+        0 20px 60px rgba(0,0,0,0.08);
+}
+
+/* TRACK */
+.carousel-track {
+    display: flex;
+    transition: transform 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* SLIDES */
+.premium-slide {
+    min-width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    width: 100%;
+    height: 78vh;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+}
+
+/* OVERLAY CINEMÁTICO */
+.slide-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to top,
+            rgba(0,0,0,0.68) 0%,
+            rgba(0,0,0,0.12) 40%,
+            rgba(0,0,0,0.05) 100%
+        );
+}
+
+/* TEXTO SOBRE FOTO */
+.slide-caption {
+    position: absolute;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    width: 100%;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.slide-caption span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-style: italic;
+    color: white;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.45);
+}
+
+/* BOTONES */
+.premium-btn {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.88);
+    color: #8f7d67;
+    font-size: 24px;
+    backdrop-filter: blur(10px);
+    transition: all 0.35s ease;
+}
+
+.premium-btn:hover {
+    transform: translateY(-50%) scale(1.08);
+    background: white;
+}
+
+.carousel-btn.prev {
+    left: 20px;
+}
+
+.carousel-btn.next {
+    right: 20px;
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+
+    .galeria-title {
+        font-size: 42px;
+    }
+
+    .carousel-slide {
+        height: 72vh;
+    }
+
+    .slide-caption span {
+        font-size: 28px;
+    }
+
+    .premium-btn {
+        width: 52px;
+        height: 52px;
+    }
+}
